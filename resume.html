@@ -11,7 +11,7 @@ layout: default
 {%- comment -%} The download appears only if profile.resume is set AND the file exists. {%- endcomment -%}
 {%- assign resume_file = nil -%}
 {%- if p.resume and p.resume != '' -%}
-  {%- assign resume_file = site.static_files | where: "relative_path", p.resume | first -%}
+  {%- assign resume_file = site.static_files | where: "path", p.resume | first -%}
 {%- endif -%}
 <div class="container">
   {% include page-header.html %}

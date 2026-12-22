@@ -1,0 +1,18 @@
+{%- comment -%}
+  One skills group from _data/skills.yml.
+  Plain groups render as tags; groups with `tools: true` render as a label/value list.
+  Usage: {% include skill-group.html group=g %}
+{%- endcomment -%}
+{%- assign g = include.group -%}
+{%- if g.tools %}
+<dl class="tool-list">
+  {%- for t in g.items %}
+  <div><dt>{{ t.label | escape }}</dt><dd>{{ t.value | escape }}</dd></div>
+  {%- endfor %}
+</dl>
+{%- else %}
+<div class="skill-group">
+  <h3>{{ g.group | escape }}</h3>
+  <ul class="tag-list">{% for s in g.items %}<li>{{ s | escape }}</li>{% endfor %}</ul>
+</div>
+{%- endif -%}

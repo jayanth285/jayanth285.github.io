@@ -25,9 +25,9 @@ REQUIRED = {
   "_projects" => %w[title description category status],
   "_apps" => %w[title description platform],
   "_tools" => %w[title description purpose status],
-  "_certifications" => %w[title issuer],
+  "_certifications" => %w[title],
   "_sports" => %w[title description discipline],
-  "_achievements" => %w[title date description],
+  "_achievements" => %w[title description],
   "_research" => %w[title date description scope],
   "_creative" => %w[title description medium],
   "_gallery" => %w[title image image_alt caption],
@@ -137,8 +137,11 @@ REQUIRED.each_key do |dir|
 
       err(path, "published item is missing '#{field}'") if blank?(fm[field])
     end
-    if dir == "_certifications" && blank?(fm["date"]) && blank?(fm["year"])
-      err(path, "published certification needs a 'date' (or at least a 'year')")
+    if %w[_certifications _achievements].include?(dir) && blank?(fm["date"]) && blank?(fm["year"])
+      warn_(path, "no date — add `date: YYYY-MM-DD` (or `year:`) when you know it")
+    end
+    if dir == "_certifications" && blank?(fm["issuer"])
+      warn_(path, "no issuer — add the issuing organisation if you know it")
     end
     if dir == "_achievements" && blank?(fm["verification_url"])
       warn_(path, "no verification_url (proof link) — add one if a public proof exists")

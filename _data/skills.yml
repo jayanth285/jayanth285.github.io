@@ -1,26 +1,72 @@
-# Skill groups for the About and Cybersecurity pages.
-# Plain lists only — no percentage bars or self-ratings.
+# Skills (source: resume). Plain lists only — no percentage bars or self-ratings.
+#   home: true      → shown in "Focus areas" on the home page
+#   area: security  → shown on the Cybersecurity page
+#   tools: true     → shown as a tools group (label: items)
 
-- group: "Security"
-  id: security
+- group: "Core competencies"
+  id: core
+  home: true
+  area: security
   items:
-    - "Application security"
-    - "Secure software development"
-    - "Security automation"
-    - "Threat modelling"
-    - "DevSecOps"
+    - "Application Security Testing"
+    - "Web Application and API Security"
+    - "SAST, DAST, SCA and IAST"
+    - "Vulnerability Assessment and Management"
+    - "Vulnerability Validation and False-Positive Analysis"
+    - "CVE, CWE, CVSS and EPSS"
+    - "Risk Prioritisation and Remediation Tracking"
+    - "Secure SDLC"
+    - "Threat Modelling and Secure Architecture"
+    - "OWASP Top 10 and API Security Top 10"
+    - "Secrets Detection and Container Security"
+    - "Security Automation and Reporting"
+    - "Team Leadership and Stakeholder Management"
 
-- group: "Development"
+- group: "Security tools and techniques"
+  id: security-tools
+  area: security
+  tools: true
+  items:
+    - { label: "SAST", value: "Checkmarx, SonarQube, Semgrep, Snyk Code" }
+    - { label: "DAST", value: "Burp Suite Professional, OWASP ZAP" }
+    - { label: "SCA", value: "Snyk, Trivy, Grype" }
+    - { label: "IAST", value: "Runtime application security testing fundamentals" }
+    - { label: "API security", value: "Authentication, authorisation, input validation and access-control testing" }
+    - { label: "Penetration testing", value: "Nmap, Metasploit, Burp Suite, manual vulnerability validation" }
+    - { label: "Secrets detection", value: "Gitleaks, hard-coded credential identification" }
+    - { label: "Container security", value: "Docker, Trivy" }
+    - { label: "Supply chain security", value: "SBOM, Syft, Cosign, artifact signing and integrity verification" }
+    - { label: "Vulnerability management", value: "CVE, CWE, CVSS, EPSS, DefectDojo, remediation tracking, risk prioritisation" }
+    - { label: "Threat modelling", value: "STRIDE, trust boundaries, attack-surface identification, defence in depth" }
+    - { label: "Frameworks", value: "OWASP Top 10, OWASP API Top 10, OWASP ASVS, OWASP SAMM, NIST SSDF" }
+    - { label: "Governance", value: "Secure SDLC, security requirements, risk acceptance, security exceptions, remediation SLAs" }
+
+- group: "Programming and automation"
   id: development
+  home: true
   items:
     - "Python"
-    - "Web development"
+    - "Bash"
+    - "PowerShell"
+    - "PHP"
+    - "JavaScript"
+    - "SQL"
+    - "VBA"
     - "Android development"
-    - "Programming"
 
-- group: "Data and creative"
-  id: data-creative
+- group: "Analytics and reporting"
+  id: analytics
+  home: true
   items:
-    - "Data visualization"
+    - "Tableau"
+    - "Power BI"
+    - "Excel"
+    - "R"
+    - "SAP BusinessObjects"
+
+- group: "Creative"
+  id: creative
+  items:
     - "Illustration and animation"
+    - "Digital storytelling"
     - "Short-form video"

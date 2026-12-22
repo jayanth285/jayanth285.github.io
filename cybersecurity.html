@@ -16,7 +16,7 @@ layout: default
   - learning: _achievements/ items with category "Security"
   - research: everything in _research/
 {%- endcomment -%}
-{%- assign focus = site.data.skills | where: "id", "security" | first -%}
+{%- assign sec_skills = site.data.skills | where: "area", "security" -%}
 {%- assign sec_projects = site.projects | where: "security", true | sort: "order", "last" -%}
 {%- assign certs = site.certifications | where: "category", "Security" | sort: "date" | reverse -%}
 {%- assign learning = site.achievements | where: "category", "Security" | sort: "date" | reverse -%}
@@ -24,12 +24,14 @@ layout: default
 <div class="container">
   {% include page-header.html %}
 
-  {%- if focus %}
-  <section class="section" aria-labelledby="focus-heading">
-    <h2 id="focus-heading">Focus areas</h2>
-    <ul class="tag-list">{% for s in focus.items %}<li>{{ s | escape }}</li>{% endfor %}</ul>
+  {%- for g in sec_skills %}
+  <section class="section" aria-labelledby="skills-{{ g.id }}">
+    <h2 id="skills-{{ g.id }}">{{ g.group | escape }}</h2>
+    {%- if g.tools %}{% include skill-group.html group=g %}{% else %}
+    <ul class="tag-list">{% for s in g.items %}<li>{{ s | escape }}</li>{% endfor %}</ul>
+    {%- endif %}
   </section>
-  {%- endif %}
+  {%- endfor %}
 
   <section class="section" aria-labelledby="creds-heading">
     <div class="section-head">

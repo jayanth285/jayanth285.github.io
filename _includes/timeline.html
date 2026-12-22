@@ -11,14 +11,22 @@
     <div class="timeline-card">
       {%- if include.kind == 'career' %}
       <p class="timeline-when">
-        {%- assign end_label = item.end | default: 'Present' -%}
-        {{ item.start | escape }}{% if end_label != item.start %} – {{ end_label | escape }}{% endif %}
-        {%- if item.location %} · {{ item.location | escape }}{% endif %}
+        {%- comment -%} start/end: YYYY-MM-DD dates show as "May 2017"; a plain year ("2017") shows as is. {%- endcomment -%}
+        {%- assign start_label = item.start | date: '%b %Y' -%}
+        {%- if item.start.size == 4 -%}{%- assign start_label = item.start -%}{%- endif -%}
+        {%- if item.end and item.end != '' -%}
+          {%- assign end_label = item.end | date: '%b %Y' -%}
+          {%- if item.end.size == 4 -%}{%- assign end_label = item.end -%}{%- endif -%}
+        {%- else -%}
+          {%- assign end_label = 'Present' -%}
+        {%- endif %}
+        <span>{{ start_label | escape }}{% if end_label != start_label %} – {{ end_label | escape }}{% endif %}</span>
+        {%- if item.location and item.location != '' %} · {{ item.location | escape }}{% endif %}
         {%- if item.published == false %} <span class="badge badge-draft">Draft</span>{% endif %}
       </p>
       <h2 class="timeline-title">{{ item.role | default: item.title | escape }}</h2>
-      {%- if item.organization %}<p class="timeline-org">{{ item.organization | escape }}</p>{% endif %}
-      {%- if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
+      {%- if item.organization and item.organization != '' %}<p class="timeline-org">{{ item.organization | escape }}</p>{% endif %}
+      {%- if item.description and item.description != '' %}<p>{{ item.description | escape }}</p>{% endif %}
       {%- if item.responsibilities and item.responsibilities.size > 0 %}
       <h3 class="timeline-sub">Responsibilities</h3>
       <ul>{% for r in item.responsibilities %}<li>{{ r | escape }}</li>{% endfor %}</ul>
@@ -35,8 +43,8 @@
       </p>
       <h2 class="timeline-title">{{ item.title | escape }}</h2>
       {%- assign by = item.issuer | default: item.event -%}
-      {%- if by %}<p class="timeline-org">{{ by | escape }}</p>{% endif %}
-      {%- if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
+      {%- if by and by != '' %}<p class="timeline-org">{{ by | escape }}</p>{% endif %}
+      {%- if item.description and item.description != '' %}<p>{{ item.description | escape }}</p>{% endif %}
       {%- if item.verification_url and item.verification_url != '' %}
       <p><a href="{{ item.verification_url | escape }}" rel="noopener" target="_blank">View proof {% include icon.html name='external' %}</a></p>
       {%- endif %}

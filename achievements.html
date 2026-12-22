@@ -22,7 +22,7 @@ layout: default
       <h2 id="certs-heading">Certifications</h2>
       <a class="section-link" href="{{ '/certifications/' | relative_url }}">View all {% include icon.html name='arrow' %}</a>
     </div>
-    {%- assign certs = site.certifications | sort: "date" | reverse -%}
+    {%- assign certs = site.certifications | sort: "order", "last" -%}
     {%- if certs.size > 0 %}
     {% include cert-grid.html items=certs %}
     {%- else %}

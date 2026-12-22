@@ -7,12 +7,12 @@
     </div>
     <div>
       <h2>{{ c.title | escape }}{% if c.published == false %} <span class="badge badge-draft">Draft</span>{% endif %}</h2>
-      {%- if c.issuer %}<p class="timeline-org">{{ c.issuer | escape }}</p>{% endif %}
+      {%- if c.issuer and c.issuer != '' %}<p class="timeline-org">{{ c.issuer | escape }}</p>{% endif %}
       <p class="muted">
         {%- if c.has_date %}Issued <time datetime="{{ c.date | date: '%Y-%m-%d' }}">{{ c.date | date: '%B %Y' }}</time>{% elsif c.year %}Issued {{ c.year | escape }}{% endif %}
         {%- if c.expires and c.expires != '' %} · Expires <time datetime="{{ c.expires | date: '%Y-%m-%d' }}">{{ c.expires | date: '%B %Y' }}</time>{% endif %}
       </p>
-      {%- if c.description %}<p>{{ c.description | escape }}</p>{% endif %}
+      {%- if c.description and c.description != '' %}<p>{{ c.description | escape }}</p>{% endif %}
       {%- if c.verification_url and c.verification_url != '' %}
       <p><a href="{{ c.verification_url | escape }}" rel="noopener" target="_blank">Verify credential {% include icon.html name='external' %}</a></p>
       {%- endif %}

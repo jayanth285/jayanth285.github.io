@@ -15,7 +15,7 @@ layout: default
       {{ p.bio | markdownify }}
     </div>
     {%- if p.portrait and p.portrait != '' %}
-    <img class="portrait" src="{{ p.portrait | relative_url }}" alt="{{ p.portrait_alt | escape }}">
+    <img class="portrait portrait-round" src="{{ p.portrait | relative_url }}" alt="{{ p.portrait_alt | escape }}" width="280" height="280">
     {%- endif %}
   </div>
 
@@ -24,23 +24,29 @@ layout: default
     <h2 id="education-heading">Education</h2>
     <ul class="prose">
       {%- for e in p.education %}
-      <li><strong>{{ e.qualification | escape }}</strong> — {{ e.institution | escape }}{% if e.start or e.end %} ({{ e.start | escape }}{% if e.end %}–{{ e.end | escape }}{% endif %}){% endif %}</li>
+      <li><strong>{{ e.qualification | escape }}</strong> — {{ e.institution | escape }}{% if e.start and e.end %} ({{ e.start | escape }}–{{ e.end | escape }}){% elsif e.end %} ({{ e.end | escape }}){% elsif e.start %} ({{ e.start | escape }}){% endif %}</li>
       {%- endfor %}
     </ul>
   </section>
   {%- endif %}
 
+  {%- assign plain_skills = site.data.skills | where_exp: "g", "g.tools != true" -%}
   <section class="section" aria-labelledby="skills-heading">
-    <h2 id="skills-heading">Skills</h2>
+    <div class="section-head">
+      <h2 id="skills-heading">Skills</h2>
+      <a class="section-link" href="{{ '/cybersecurity/' | relative_url }}">Security toolkit {% include icon.html name='arrow' %}</a>
+    </div>
     <div class="skill-groups">
-      {%- for g in site.data.skills %}
-      <div class="skill-group">
-        <h3>{{ g.group | escape }}</h3>
-        <ul class="tag-list">{% for s in g.items %}<li>{{ s | escape }}</li>{% endfor %}</ul>
-      </div>
-      {%- endfor %}
+      {%- for g in plain_skills %}{% include skill-group.html group=g %}{% endfor %}
     </div>
   </section>
+
+  {%- if p.languages and p.languages.size > 0 %}
+  <section class="section" aria-labelledby="languages-heading">
+    <h2 id="languages-heading">Languages</h2>
+    <ul class="tag-list">{% for l in p.languages %}<li>{{ l | escape }}</li>{% endfor %}</ul>
+  </section>
+  {%- endif %}
 
   {%- if p.interests and p.interests.size > 0 %}
   <section class="section" aria-labelledby="interests-heading">

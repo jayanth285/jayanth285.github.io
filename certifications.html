@@ -7,7 +7,7 @@ parent_url: /achievements/
 description: "Professional certifications, with links to verify them."
 layout: default
 ---
-{%- assign certs = site.certifications | sort: "date" | reverse -%}
+{%- assign certs = site.certifications | sort: "order", "last" -%}
 <div class="container">
   {% include page-header.html %}
   {%- if certs.size > 0 %}
