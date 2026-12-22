@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# Top navigation. Each top-level item can have `children`, shown as a sub-menu
+# row on the pages of that section. A page joins a section with
+# `section: <id>` in its front matter.
+# ---------------------------------------------------------------------------
+
+- id: home
+  title: "Home"
+  url: "/"
+
+- id: about
+  title: "About"
+  url: "/about/"
+  children:
+    - { title: "About me", url: "/about/" }
+    - { title: "Sports", url: "/sports/" }
+    - { title: "Creative studio", url: "/creative/" }
+    - { title: "Gallery", url: "/gallery/" }
+    - { title: "Resume", url: "/resume/" }
+
+- id: work
+  title: "Work"
+  url: "/work/"
+  children:
+    - { title: "Overview", url: "/work/" }
+    - { title: "Career", url: "/career/" }
+    - { title: "Cybersecurity", url: "/cybersecurity/" }
+    - { title: "Applications", url: "/applications/" }
+    - { title: "Tools", url: "/tools/" }
+
+- id: projects
+  title: "Projects"
+  url: "/projects/"
+
+- id: writing
+  title: "Writing"
+  url: "/blog/"
+  children:
+    - { title: "Blog", url: "/blog/" }
+    - { title: "Research", url: "/research/" }
+    - { title: "Search", url: "/search/" }
+
+- id: achievements
+  title: "Achievements"
+  url: "/achievements/"
+  children:
+    - { title: "Achievements", url: "/achievements/" }
+    - { title: "Certifications", url: "/certifications/" }
+
+- id: contact
+  title: "Contact"
+  url: "/contact/"

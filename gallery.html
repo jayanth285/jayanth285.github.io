@@ -1,0 +1,31 @@
+---
+title: "Gallery"
+permalink: /gallery/
+section: about
+parent_title: "About"
+parent_url: /about/
+description: "Photos from training, events and creative work."
+layout: default
+---
+{%- assign photos = site.gallery | sort: "date" | reverse -%}
+<div class="container">
+  {% include page-header.html %}
+  {%- if photos.size > 0 %}
+  {% include filters.html items=photos target="gallery-grid" %}
+  <div class="gallery-grid" id="gallery-grid">
+    {%- for ph in photos %}
+    {%- capture keys -%}{% if ph.category %}{{ ph.category | slugify }} {% endif %}{% for t in ph.tags %}{{ t | slugify }} {% endfor %}{%- endcapture %}
+    <figure data-filter-keys="{{ keys | strip }}">
+      <a href="{{ ph.image | relative_url }}"><img src="{{ ph.image | relative_url }}" alt="{{ ph.image_alt | escape }}" loading="lazy" decoding="async"></a>
+      <figcaption>
+        {{ ph.caption | default: ph.title | escape }}
+        {%- if ph.published == false %} <span class="badge badge-draft">Draft</span>{% endif %}
+        {%- if ph.category or ph.has_date %}<small>{{ ph.category | escape }}{% if ph.category and ph.has_date %} · {% endif %}{% if ph.has_date %}{{ ph.date | date: '%B %Y' }}{% endif %}</small>{% endif %}
+      </figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  {% include empty-state.html message=site.data.collections.gallery.empty %}
+  {%- endif %}
+</div>

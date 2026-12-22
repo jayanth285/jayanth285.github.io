@@ -1,0 +1,58 @@
+# Display settings for each content collection: listing page, labels and the
+# message shown when nothing is published yet.
+
+projects:
+  title: "Projects"
+  singular: "Project"
+  url: "/projects/"
+  empty: "Project case studies will appear here as they are written up."
+career:
+  title: "Career"
+  singular: "Role"
+  url: "/career/"
+  empty: "The professional timeline is being prepared."
+apps:
+  title: "Applications"
+  singular: "Application"
+  url: "/applications/"
+  empty: "Applications will be listed here once their pages are ready."
+tools:
+  title: "Tools"
+  singular: "Tool"
+  url: "/tools/"
+  empty: "No tools have been released yet."
+certifications:
+  title: "Certifications"
+  singular: "Certification"
+  url: "/certifications/"
+  empty: "Certifications will be listed here once verified."
+sports:
+  title: "Sports"
+  singular: "Sports entry"
+  url: "/sports/"
+  empty: "Training and competition records will be added soon."
+achievements:
+  title: "Achievements"
+  singular: "Achievement"
+  url: "/achievements/"
+  empty: "Achievements will be listed here once verified."
+research:
+  title: "Research"
+  singular: "Research note"
+  url: "/research/"
+  empty: "No research notes have been published yet."
+creative:
+  title: "Creative studio"
+  singular: "Creative work"
+  url: "/creative/"
+  empty: "Creative work from JD Arts will be shared here soon."
+gallery:
+  title: "Gallery"
+  singular: "Photo"
+  url: "/gallery/"
+  empty: "Photos will be added soon."
+posts:
+  title: "Blog"
+  singular: "Article"
+  url: "/blog/"
+  empty: "The first articles are being written. Check back soon."

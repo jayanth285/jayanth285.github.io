@@ -1,0 +1,18 @@
+{%- comment -%}
+  A grid of images. Usage: {% include media-grid.html images=page.screenshots title="Screenshots" %}
+  Each image is either a path string or { src, alt, caption }.
+{%- endcomment -%}
+{%- if include.images and include.images.size > 0 %}
+<section class="media-section" aria-labelledby="media-{{ include.title | slugify }}">
+  <h2 id="media-{{ include.title | slugify }}">{{ include.title | escape }}</h2>
+  <div class="media-grid">
+    {%- for img in include.images %}
+    {%- if img.src %}{% assign src = img.src %}{% assign alt = img.alt %}{% assign cap = img.caption %}{% else %}{% assign src = img %}{% assign alt = '' %}{% assign cap = '' %}{% endif %}
+    <figure>
+      <a href="{{ src | relative_url }}"><img src="{{ src | relative_url }}" alt="{{ alt | escape }}" loading="lazy" decoding="async"></a>
+      {%- if cap and cap != '' %}<figcaption>{{ cap | escape }}</figcaption>{% endif %}
+    </figure>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif -%}

@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{%- comment -%}
+  Detail page for projects, applications, tools, sports, research and creative work.
+{%- endcomment -%}
+<div class="container">
+  <article class="detail">
+    <div class="page-header">
+      {% include breadcrumbs.html %}
+      <div class="card-meta">
+        {%- if page.category %}<span class="label">{{ page.category | escape }}</span>{% endif %}
+        {%- if page.status %}{% include status.html status=page.status %}{% endif %}
+        {%- if page.published == false %}<span class="badge badge-draft">Draft — not public</span>{% endif %}
+      </div>
+      <h1>{{ page.title | escape }}</h1>
+      {%- if page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
+    </div>
+
+    <div class="detail-layout">
+      <div class="detail-main">
+        {%- if page.image and page.image != '' %}
+        <figure class="detail-hero">
+          <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}">
+        </figure>
+        {%- endif %}
+
+        {%- if page.features and page.features.size > 0 %}
+        <section aria-labelledby="features-heading">
+          <h2 id="features-heading">Features</h2>
+          <ul class="check-list">
+            {%- for f in page.features %}<li>{{ f | escape }}</li>{% endfor %}
+          </ul>
+        </section>
+        {%- endif %}
+
+        <div class="prose">
+          {{ content }}
+        </div>
+
+        {% include media-grid.html images=page.screenshots title="Screenshots" %}
+        {% include media-grid.html images=page.photos title="Photos" %}
+        {% include media-grid.html images=page.gallery title="Gallery" %}
+
+        {%- if page.videos and page.videos.size > 0 %}
+        <section aria-labelledby="videos-heading">
+          <h2 id="videos-heading">Videos</h2>
+          <ul class="link-list">
+            {%- for v in page.videos %}
+            <li><a href="{{ v.url | escape }}" rel="noopener" target="_blank">{{ v.title | default: v.url | escape }}</a></li>
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- endif %}
+      </div>
+
+      <aside class="detail-aside" aria-label="Details">
+        {% include metadata.html item=page %}
+        {%- if page.tags and page.tags.size > 0 %}
+        <h2 class="aside-heading">Tags</h2>
+        <ul class="tag-list">{% for t in page.tags %}<li>{{ t | escape }}</li>{% endfor %}</ul>
+        {%- endif %}
+      </aside>
+    </div>
+
+    {%- assign siblings = site[page.collection] | where_exp: "d", "d.url != page.url" -%}
+    {%- assign related = "" | split: "" -%}
+    {%- for d in siblings -%}
+      {%- if page.category and d.category == page.category -%}{%- assign related = related | push: d -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if related.size > 0 %}
+    <section class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related</h2>
+      <div class="card-grid">
+        {%- for d in related limit: 3 %}{% include card.html item=d %}{% endfor %}
+      </div>
+    </section>
+    {%- endif %}
+  </article>
+</div>

@@ -1,0 +1,107 @@
+---
+layout: default
+title: "Home"
+nav_id: home
+description: "Security professional, developer, martial artist and creator based in Hyderabad, India."
+---
+{%- assign p = site.data.profile -%}
+<div class="container">
+  <section class="hero" aria-labelledby="hero-name">
+    <div>
+      <p class="location">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        {{ p.location | escape }}
+      </p>
+      <h1 id="hero-name">{{ p.name | escape }}</h1>
+      <p class="headline">{{ p.headline | escape }}</p>
+      <p class="intro">{{ p.intro | escape }}</p>
+      <div class="button-row">
+        <a class="button" href="{{ '/projects/' | relative_url }}">View projects {% include icon.html name='arrow' %}</a>
+        <a class="button button-ghost" href="{{ '/about/' | relative_url }}">About me</a>
+        <a class="button button-ghost" href="{{ '/contact/' | relative_url }}">Contact</a>
+      </div>
+    </div>
+    {%- if p.portrait and p.portrait != '' %}
+    <img class="portrait" src="{{ p.portrait | relative_url }}" alt="{{ p.portrait_alt | escape }}" width="260" height="325">
+    {%- endif %}
+  </section>
+
+  {%- comment -%} Only verified highlights are shown on the live site. {%- endcomment -%}
+  {%- if site.preview_mode -%}
+    {%- assign highlights = p.highlights -%}
+  {%- else -%}
+    {%- assign highlights = p.highlights | where: "verified", true -%}
+  {%- endif -%}
+  {%- if highlights.size > 0 %}
+  <ul class="highlights" aria-label="Highlights">
+    {%- for h in highlights %}
+    <li>
+      <span class="hl-value">{{ h.value | escape }}</span>
+      <span class="hl-label">{{ h.label | escape }}{% unless h.verified %} <span class="badge badge-draft">Unverified</span>{% endunless %}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  {%- comment -%} Featured items from any collection with `featured: true`. {%- endcomment -%}
+  {%- assign featured = "" | split: "" -%}
+  {%- assign featurable = "projects,apps,tools,research,creative,sports" | split: "," -%}
+  {%- for label in featurable -%}
+    {%- assign f = site[label] | where: "featured", true -%}
+    {%- assign featured = featured | concat: f -%}
+  {%- endfor -%}
+  {%- assign featured = featured | sort: "order", "last" -%}
+  {%- if featured.size > 0 %}
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="section-head">
+      <h2 id="featured-heading">Featured work</h2>
+      <a class="section-link" href="{{ '/projects/' | relative_url }}">All projects {% include icon.html name='arrow' %}</a>
+    </div>
+    <div class="card-grid">
+      {%- for item in featured limit: 6 %}{% include card.html item=item show_collection=true %}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if site.posts.size > 0 %}
+  <section class="section" aria-labelledby="latest-heading">
+    <div class="section-head">
+      <h2 id="latest-heading">Latest writing</h2>
+      <a class="section-link" href="{{ '/blog/' | relative_url }}">All articles {% include icon.html name='arrow' %}</a>
+    </div>
+    <div class="card-grid">
+      {%- for post in site.posts limit: 3 %}{% include card.html item=post %}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="section" aria-labelledby="explore-heading">
+    <div class="section-head"><h2 id="explore-heading">Explore</h2></div>
+    <div class="explore-grid">
+      <div class="explore-card">
+        <h3><a href="{{ '/work/' | relative_url }}">Work</a></h3>
+        <p>Career, cybersecurity focus, applications and tools.</p>
+      </div>
+      <div class="explore-card">
+        <h3><a href="{{ '/cybersecurity/' | relative_url }}">Cybersecurity</a></h3>
+        <p>Application security interests, credentials and independent projects.</p>
+      </div>
+      <div class="explore-card">
+        <h3><a href="{{ '/applications/' | relative_url }}">Applications</a></h3>
+        <p>Apps I have built and published.</p>
+      </div>
+      <div class="explore-card">
+        <h3><a href="{{ '/blog/' | relative_url }}">Writing</a></h3>
+        <p>Technical articles, research notes and learning journals.</p>
+      </div>
+      <div class="explore-card">
+        <h3><a href="{{ '/sports/' | relative_url }}">Sports</a></h3>
+        <p>Shotokan Karate, boxing and the discipline of training.</p>
+      </div>
+      <div class="explore-card">
+        <h3><a href="{{ '/creative/' | relative_url }}">Creative studio</a></h3>
+        <p>JD Arts — illustration, animation and digital storytelling.</p>
+      </div>
+    </div>
+  </section>
+</div>

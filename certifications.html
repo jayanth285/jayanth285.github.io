@@ -1,0 +1,18 @@
+---
+title: "Certifications"
+permalink: /certifications/
+section: achievements
+parent_title: "Achievements"
+parent_url: /achievements/
+description: "Professional certifications, with links to verify them."
+layout: default
+---
+{%- assign certs = site.certifications | sort: "date" | reverse -%}
+<div class="container">
+  {% include page-header.html %}
+  {%- if certs.size > 0 %}
+  {% include cert-grid.html items=certs %}
+  {%- else %}
+  {% include empty-state.html message=site.data.collections.certifications.empty %}
+  {%- endif %}
+</div>

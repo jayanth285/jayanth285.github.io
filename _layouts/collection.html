@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{%- comment -%}
+  Generic listing page. Set in the page's front matter:
+    list: <collection label>   e.g. projects, apps, tools, sports, research, creative, posts
+    sort: <field>              optional, default: order then title (posts: newest first)
+  Items appear automatically; nothing needs to be added here by hand.
+{%- endcomment -%}
+{%- if page.list == 'posts' -%}
+  {%- assign items = site.posts -%}
+{%- else -%}
+  {%- assign items = site[page.list] | sort: "title" -%}
+  {%- assign items = items | sort: "order", "last" -%}
+  {%- if page.sort -%}{%- assign items = site[page.list] | sort: page.sort, "last" | reverse -%}{%- endif -%}
+{%- endif -%}
+{%- assign grid_id = page.list | append: "-grid" -%}
+<div class="container">
+  {% include page-header.html %}
+
+  {%- if content != '' %}
+  <div class="prose page-intro">{{ content }}</div>
+  {%- endif %}
+
+  {%- if items.size > 0 %}
+  {% include filters.html items=items target=grid_id %}
+  <div class="card-grid" id="{{ grid_id }}">
+    {%- for item in items %}
+    {% include card.html item=item heading='h2' %}
+    {%- endfor %}
+  </div>
+  {%- else %}
+  {%- assign empty_msg = site.data.collections[page.list].empty %}
+  {% include empty-state.html message=empty_msg %}
+  {%- endif %}
+</div>

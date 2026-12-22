@@ -1,0 +1,26 @@
+# Skill groups for the About and Cybersecurity pages.
+# Plain lists only — no percentage bars or self-ratings.
+
+- group: "Security"
+  id: security
+  items:
+    - "Application security"
+    - "Secure software development"
+    - "Security automation"
+    - "Threat modelling"
+    - "DevSecOps"
+
+- group: "Development"
+  id: development
+  items:
+    - "Python"
+    - "Web development"
+    - "Android development"
+    - "Programming"
+
+- group: "Data and creative"
+  id: data-creative
+  items:
+    - "Data visualization"
+    - "Illustration and animation"
+    - "Short-form video"

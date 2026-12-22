@@ -1,0 +1,30 @@
+# Build output and caches
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+
+# Logs and OS / editor files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/
+.vscode/
+.idea/
+*.swp
+
+# Local environment / secrets — never commit these (and never rely on this file alone)
+.env
+.env.*
+*.pem
+*.key
+
+# Private material: keep originals, unredacted certificates, ID documents and
+# unapproved drafts here (or better, outside this folder entirely).
+private/
+
+# Original build brief (contains internal notes; not website content)
+CLAUDE_COMPLETE_PORTFOLIO_SETUP.md

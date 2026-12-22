@@ -1,0 +1,17 @@
+{%- comment -%}
+  Renders only the links in _data/social.yml that have a url.
+  Optional: include.class, include.labels (true = show names next to icons).
+{%- endcomment -%}
+{%- assign links = site.data.social | where_exp: "l", "l.url != nil and l.url != ''" -%}
+{%- if links.size > 0 %}
+<ul class="social-links {{ include.class }}">
+  {%- for l in links %}
+  <li>
+    <a href="{{ l.url | escape }}"{% unless l.url contains 'mailto:' %} rel="me noopener" target="_blank"{% endunless %}>
+      {% include icon.html name=l.icon %}
+      <span{% unless include.labels %} class="visually-hidden"{% endunless %}>{{ l.name | escape }}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif -%}

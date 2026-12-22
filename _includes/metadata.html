@@ -1,0 +1,44 @@
+{%- comment -%}
+  Key facts for a detail page, chosen by collection. Empty fields are skipped.
+  Usage: {% include metadata.html item=page %}
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- case item.collection -%}
+  {%- when 'projects' -%}{%- assign fields = "role:Role|technologies:Technologies|category:Category" | split: "|" -%}
+  {%- when 'apps' -%}{%- assign fields = "platform:Platform|technologies:Technologies|category:Category" | split: "|" -%}
+  {%- when 'tools' -%}{%- assign fields = "purpose:Purpose|language:Language|technologies:Technologies|version:Version|license:Licence" | split: "|" -%}
+  {%- when 'sports' -%}{%- assign fields = "discipline:Discipline|level:Level|event:Event|achievement:Achievement" | split: "|" -%}
+  {%- when 'research' -%}{%- assign fields = "scope:Scope|disclosure_status:Disclosure|category:Category" | split: "|" -%}
+  {%- when 'creative' -%}{%- assign fields = "medium:Medium|credits:Credits|category:Category" | split: "|" -%}
+  {%- else -%}{%- assign fields = "category:Category" | split: "|" -%}
+{%- endcase -%}
+{%- capture rows -%}
+  {%- for f in fields -%}
+    {%- assign pair = f | split: ":" -%}
+    {%- assign v = item[pair[0]] -%}
+    {%- if v and v != '' and v != empty -%}
+      <div><dt>{{ pair[1] }}</dt><dd>{% if v.first %}{{ v | join: ", " | escape }}{% else %}{{ v | escape }}{% endif %}</dd></div>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if item.has_date and item.collection != 'posts' and item.collection != 'projects' and item.collection != 'tools' and item.collection != 'apps' -%}
+    <div><dt>Date</dt><dd><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%B %Y' }}</time></dd></div>
+  {%- endif -%}
+  {%- if item.updated -%}
+    <div><dt>Updated</dt><dd><time datetime="{{ item.updated | date: '%Y-%m-%d' }}">{{ item.updated | date: '%-d %B %Y' }}</time></dd></div>
+  {%- endif -%}
+{%- endcapture -%}
+{%- if rows != '' %}
+<dl class="meta-list">{{ rows }}</dl>
+{%- endif -%}
+
+{%- comment -%} External links (only those filled in). {%- endcomment -%}
+{%- capture links -%}
+  {%- if item.store_url and item.store_url != '' -%}<a class="button" href="{{ item.store_url | escape }}" rel="noopener" target="_blank">{% include icon.html name='playstore' %} Get the app</a>{%- endif -%}
+  {%- if item.live_url and item.live_url != '' -%}<a class="button" href="{{ item.live_url | escape }}" rel="noopener" target="_blank">{% include icon.html name='external' %} Live site</a>{%- endif -%}
+  {%- if item.repository_url and item.repository_url != '' -%}<a class="button button-ghost" href="{{ item.repository_url | escape }}" rel="noopener" target="_blank">{% include icon.html name='github' %} Source code</a>{%- endif -%}
+  {%- if item.documentation_url and item.documentation_url != '' -%}<a class="button button-ghost" href="{{ item.documentation_url | escape }}" rel="noopener" target="_blank">{% include icon.html name='link' %} Documentation</a>{%- endif -%}
+  {%- if item.verification_url and item.verification_url != '' -%}<a class="button button-ghost" href="{{ item.verification_url | escape }}" rel="noopener" target="_blank">{% include icon.html name='tryhackme' %} Verify</a>{%- endif -%}
+{%- endcapture -%}
+{%- if links != '' %}
+<div class="button-row">{{ links }}</div>
+{%- endif -%}

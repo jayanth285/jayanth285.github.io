@@ -1,0 +1,22 @@
+{%- comment -%}
+  Breadcrumbs: Home › Section listing › Current page.
+  Detail pages get their parent from their collection; pages may set
+  `parent_title` and `parent_url` in front matter.
+{%- endcomment -%}
+{%- assign parent_title = page.parent_title -%}
+{%- assign parent_url = page.parent_url -%}
+{%- if page.collection and site.data.collections[page.collection] -%}
+  {%- assign parent_title = site.data.collections[page.collection].title -%}
+  {%- assign parent_url = site.data.collections[page.collection].url -%}
+{%- endif -%}
+{%- if page.url != '/' %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Home</a></li>
+    {%- if parent_title %}
+    <li><a href="{{ parent_url | relative_url }}">{{ parent_title | escape }}</a></li>
+    {%- endif %}
+    <li><span aria-current="page">{{ page.title | escape }}</span></li>
+  </ol>
+</nav>
+{%- endif -%}

@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Search index. Built only from items Jekyll actually publishes, so drafts
+  (published: false) never appear here on the live site.
+{%- endcomment -%}
+{%- assign searchable = "posts,projects,apps,tools,sports,research,creative" | split: "," -%}
+[
+{%- assign first = true -%}
+{%- for label in searchable -%}
+  {%- if label == 'posts' -%}{%- assign docs = site.posts -%}{%- else -%}{%- assign docs = site[label] -%}{%- endif -%}
+  {%- for d in docs -%}
+    {%- unless first -%},{%- endunless -%}{%- assign first = false %}
+  {
+    "title": {{ d.title | jsonify }},
+    "url": {{ d.url | relative_url | jsonify }},
+    "type": {{ label | jsonify }},
+    "type_label": {{ site.data.collections[label].singular | jsonify }},
+    "category": {{ d.category | default: "" | jsonify }},
+    "tags": {{ d.tags | default: empty | jsonify }},
+    "description": {{ d.description | default: "" | strip_html | jsonify }},
+    "text": {{ d.content | strip_html | normalize_whitespace | truncatewords: 120 | jsonify }}
+  }
+  {%- endfor -%}
+{%- endfor %}
+]

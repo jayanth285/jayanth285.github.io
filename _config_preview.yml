@@ -1,0 +1,6 @@
+# Local review only. Used together with --unpublished so you can see draft
+# items (marked "Draft") before approving them. Never used by the deployment.
+#
+#   bundle exec jekyll serve --unpublished --config _config.yml,_config_preview.yml
+#
+preview_mode: true

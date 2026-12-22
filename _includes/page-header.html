@@ -1,0 +1,9 @@
+<div class="page-header">
+  {% include breadcrumbs.html %}
+  {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow | escape }}</p>{% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  {%- if page.description %}
+  <p class="lede">{{ page.description | escape }}</p>
+  {%- endif %}
+  {%- if page.published == false %}<p><span class="badge badge-draft">Draft — not public</span></p>{% endif %}
+</div>

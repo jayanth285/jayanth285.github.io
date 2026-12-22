@@ -1,0 +1,75 @@
+---
+title: "Cybersecurity"
+permalink: /cybersecurity/
+section: work
+parent_title: "Work"
+parent_url: /work/
+eyebrow: "Security"
+description: "Application security interests, credentials, independent portfolio projects and learning."
+layout: default
+---
+{%- comment -%}
+  Everything here is pulled automatically:
+  - focus areas: the "security" group in _data/skills.yml
+  - projects: _projects/ items with `security: true`
+  - credentials: _certifications/ items with category "Security"
+  - learning: _achievements/ items with category "Security"
+  - research: everything in _research/
+{%- endcomment -%}
+{%- assign focus = site.data.skills | where: "id", "security" | first -%}
+{%- assign sec_projects = site.projects | where: "security", true | sort: "order", "last" -%}
+{%- assign certs = site.certifications | where: "category", "Security" | sort: "date" | reverse -%}
+{%- assign learning = site.achievements | where: "category", "Security" | sort: "date" | reverse -%}
+{%- assign research = site.research | sort: "date" | reverse -%}
+<div class="container">
+  {% include page-header.html %}
+
+  {%- if focus %}
+  <section class="section" aria-labelledby="focus-heading">
+    <h2 id="focus-heading">Focus areas</h2>
+    <ul class="tag-list">{% for s in focus.items %}<li>{{ s | escape }}</li>{% endfor %}</ul>
+  </section>
+  {%- endif %}
+
+  <section class="section" aria-labelledby="creds-heading">
+    <div class="section-head">
+      <h2 id="creds-heading">Credentials</h2>
+      <a class="section-link" href="{{ '/certifications/' | relative_url }}">All certifications {% include icon.html name='arrow' %}</a>
+    </div>
+    {%- if certs.size > 0 %}
+    {% include cert-grid.html items=certs %}
+    {%- else %}
+    {% include empty-state.html message="Security credentials will be listed here once verified." %}
+    {%- endif %}
+  </section>
+
+  <section class="section" aria-labelledby="sec-projects-heading">
+    <div class="section-head">
+      <h2 id="sec-projects-heading">Independent security projects</h2>
+      <a class="section-link" href="{{ '/projects/' | relative_url }}">All projects {% include icon.html name='arrow' %}</a>
+    </div>
+    <p class="muted">Personal portfolio and lab work on systems I own or am authorised to test — separate from my employment.</p>
+    {%- if sec_projects.size > 0 %}
+    <div class="card-grid">{% for item in sec_projects %}{% include card.html item=item %}{% endfor %}</div>
+    {%- else %}
+    {% include empty-state.html message="Security project write-ups are in preparation." %}
+    {%- endif %}
+  </section>
+
+  {%- if research.size > 0 %}
+  <section class="section" aria-labelledby="research-heading">
+    <div class="section-head">
+      <h2 id="research-heading">Research notes</h2>
+      <a class="section-link" href="{{ '/research/' | relative_url }}">All research {% include icon.html name='arrow' %}</a>
+    </div>
+    <div class="card-grid">{% for item in research limit: 3 %}{% include card.html item=item %}{% endfor %}</div>
+  </section>
+  {%- endif %}
+
+  {%- if learning.size > 0 %}
+  <section class="section" aria-labelledby="learning-heading">
+    <h2 id="learning-heading">Learning milestones</h2>
+    {% include timeline.html items=learning kind="achievement" %}
+  </section>
+  {%- endif %}
+</div>

@@ -1,0 +1,28 @@
+---
+title: "Blog"
+permalink: /blog/
+section: writing
+eyebrow: "Writing"
+description: "Articles on application security, software development and continuous learning."
+layout: default
+---
+{%- assign posts = site.posts -%}
+<div class="container">
+  {% include page-header.html %}
+
+  {%- if posts.size > 0 %}
+  <form class="search-box" role="search" data-search data-index="{{ '/search.json' | relative_url }}" data-scope="posts" data-results="blog-search-results" data-status="blog-search-status">
+    <label class="visually-hidden" for="blog-search">Search articles</label>
+    <input id="blog-search" type="search" placeholder="Search articles…" autocomplete="off">
+  </form>
+  <p id="blog-search-status" class="muted" aria-live="polite"></p>
+  <ul id="blog-search-results" class="search-results"></ul>
+
+  {% include filters.html items=posts target="post-grid" %}
+  <div class="card-grid" id="post-grid">
+    {%- for post in posts %}{% include card.html item=post heading='h2' %}{% endfor %}
+  </div>
+  {%- else %}
+  {% include empty-state.html message=site.data.collections.posts.empty %}
+  {%- endif %}
+</div>

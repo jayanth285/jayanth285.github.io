@@ -1,0 +1,18 @@
+---
+title: "Contact"
+permalink: /contact/
+section: contact
+description: "The best ways to reach me."
+layout: default
+---
+{%- assign links = site.data.social | where_exp: "l", "l.url != nil and l.url != ''" -%}
+<div class="container">
+  {% include page-header.html %}
+  {%- if links.size > 0 %}
+  <div class="contact-links narrow" style="margin-left:0">
+    {% include social-links.html labels=true %}
+  </div>
+  {%- else %}
+  {% include empty-state.html message="Contact links are being set up. Please check back soon." %}
+  {%- endif %}
+</div>

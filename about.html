@@ -1,0 +1,61 @@
+---
+title: "About"
+permalink: /about/
+section: about
+eyebrow: "About me"
+description: "Technology, discipline and creativity — the person behind the work."
+layout: default
+---
+{%- assign p = site.data.profile -%}
+<div class="container">
+  {% include page-header.html %}
+
+  <div class="detail-layout">
+    <div class="prose">
+      {{ p.bio | markdownify }}
+    </div>
+    {%- if p.portrait and p.portrait != '' %}
+    <img class="portrait" src="{{ p.portrait | relative_url }}" alt="{{ p.portrait_alt | escape }}">
+    {%- endif %}
+  </div>
+
+  {%- if p.education and p.education.size > 0 %}
+  <section class="section" aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <ul class="prose">
+      {%- for e in p.education %}
+      <li><strong>{{ e.qualification | escape }}</strong> — {{ e.institution | escape }}{% if e.start or e.end %} ({{ e.start | escape }}{% if e.end %}–{{ e.end | escape }}{% endif %}){% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <section class="section" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <div class="skill-groups">
+      {%- for g in site.data.skills %}
+      <div class="skill-group">
+        <h3>{{ g.group | escape }}</h3>
+        <ul class="tag-list">{% for s in g.items %}<li>{{ s | escape }}</li>{% endfor %}</ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  {%- if p.interests and p.interests.size > 0 %}
+  <section class="section" aria-labelledby="interests-heading">
+    <h2 id="interests-heading">Interests</h2>
+    <ul class="tag-list">{% for i in p.interests %}<li>{{ i | escape }}</li>{% endfor %}</ul>
+  </section>
+  {%- endif %}
+
+  <section class="section" aria-labelledby="more-heading">
+    <h2 id="more-heading">Beyond the desk</h2>
+    <div class="explore-grid">
+      <div class="explore-card"><h3><a href="{{ '/sports/' | relative_url }}">Sports</a></h3><p>Shotokan Karate and boxing.</p></div>
+      <div class="explore-card"><h3><a href="{{ '/creative/' | relative_url }}">Creative studio</a></h3><p>JD Arts illustration, animation and storytelling.</p></div>
+      <div class="explore-card"><h3><a href="{{ '/gallery/' | relative_url }}">Gallery</a></h3><p>Photos and approved media.</p></div>
+      <div class="explore-card"><h3><a href="{{ '/resume/' | relative_url }}">Resume</a></h3><p>My latest resume.</p></div>
+    </div>
+  </section>
+</div>

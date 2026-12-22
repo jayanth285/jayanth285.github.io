@@ -1,0 +1,22 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-name">{{ site.data.profile.name | escape }}</p>
+      <p class="muted">{{ site.data.profile.location | escape }}</p>
+    </div>
+    {% include social-links.html class="footer-social" %}
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="{{ '/blog/' | relative_url }}">Writing</a></li>
+        <li><a href="{{ '/search/' | relative_url }}">Search</a></li>
+        {%- if site.posts.size > 0 %}
+        <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+        {%- endif %}
+        <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="footer-copy muted">&copy; {{ site.time | date: '%Y' }} {{ site.data.profile.name | escape }}</p>
+  </div>
+</footer>

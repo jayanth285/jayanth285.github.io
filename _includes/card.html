@@ -1,0 +1,44 @@
+{%- comment -%}
+  A content card. Usage: {% include card.html item=doc %}
+  Optional: include.heading (h2/h3, default h3), include.show_collection (true).
+  Links to the detail page only when the item's collection has detail pages.
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign h = include.heading | default: 'h3' -%}
+{%- assign coll = site.collections | where: "label", item.collection | first -%}
+{%- assign linked = true -%}
+{%- if coll and coll.output == false -%}{%- assign linked = false -%}{%- endif -%}
+{%- capture keys -%}{% if item.category %}{{ item.category | slugify }} {% endif %}{% for t in item.tags %}{{ t | slugify }} {% endfor %}{%- endcapture -%}
+<article class="card{% if item.image and item.image != '' %} has-image{% endif %}" data-filter-keys="{{ keys | strip }}">
+  {%- if item.image and item.image != '' %}
+  <div class="card-media">
+    <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: '' | escape }}" loading="lazy" decoding="async">
+  </div>
+  {%- endif %}
+  <div class="card-body">
+    <div class="card-meta">
+      {%- if include.show_collection and site.data.collections[item.collection] %}
+      <span class="label">{{ site.data.collections[item.collection].singular | escape }}</span>
+      {%- elsif item.category %}
+      <span class="label">{{ item.category | escape }}</span>
+      {%- endif %}
+      {%- if item.status %}{% include status.html status=item.status %}{% endif %}
+      {%- if item.published == false %}<span class="badge badge-draft">Draft</span>{% endif %}
+    </div>
+    <{{ h }} class="card-title">
+      {%- if linked %}<a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif -%}
+    </{{ h }}>
+    {%- assign summary = item.description | default: item.excerpt | strip_html | strip -%}
+    {%- if summary != '' %}
+    <p class="card-text">{{ summary | truncate: 180 | escape }}</p>
+    {%- endif %}
+    {%- if item.tags and item.tags.size > 0 %}
+    <ul class="tag-list" aria-label="Tags">
+      {%- for t in item.tags limit: 5 %}<li>{{ t | escape }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    {%- if item.collection == 'posts' %}
+    <p class="card-date muted"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%-d %B %Y' }}</time></p>
+    {%- endif %}
+  </div>
+</article>

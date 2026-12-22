@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+# Public links for the Contact page and footer. A link appears only when its
+# `url` is filled in. Add only links you are happy to make public.
+# Supported icons: github, linkedin, email, tryhackme, youtube, instagram,
+# playstore, link (generic).
+# ---------------------------------------------------------------------------
+
+- name: "GitHub"
+  icon: github
+  url: ""            # e.g. "https://github.com/your-username"
+
+- name: "LinkedIn"
+  icon: linkedin
+  url: ""            # e.g. "https://www.linkedin.com/in/your-profile"
+
+- name: "TryHackMe"
+  icon: tryhackme
+  url: ""
+
+- name: "Email"
+  icon: email
+  url: ""            # e.g. "mailto:you@example.com" — public, will attract spam
+
+- name: "JD Arts"
+  icon: youtube
+  url: ""

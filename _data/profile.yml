@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Your profile. Edit text here; the pages update automatically.
+# Anything marked "verify" should be confirmed before the site goes live.
+# ---------------------------------------------------------------------------
+
+name: "Dirghasi Jayanth Kumar"
+location: "Hyderabad, India"
+headline: "Security Professional | Developer | Martial Artist | Creator"
+
+# One or two sentences for the home page.
+intro: >-
+  Technology and management professional working across application security,
+  software development and automation — and a Shotokan Karate black belt,
+  app developer and digital creator outside work.
+
+# Biography for the About page (Markdown allowed). DRAFT — review the wording.
+bio: |
+  I am Dirghasi Jayanth Kumar, a technology and management professional based in
+  Hyderabad, India. My interests span application security, software development,
+  automation, enterprise technology solutions and artificial intelligence.
+
+  Beyond technology, I am a Shotokan Karate black belt, a boxing practitioner, an
+  application developer and a digital content creator. I believe in continuous
+  learning, discipline and turning knowledge into practical solutions.
+
+# Optional portrait. Put the file in assets/images/profile/ and set the path,
+# e.g. "/assets/images/profile/portrait.jpg". Leave empty to hide it.
+portrait: ""
+portrait_alt: "Portrait of Dirghasi Jayanth Kumar"
+
+# Optional resume PDF in assets/documents/. Leave empty to hide the download.
+resume: ""
+resume_updated: ""   # e.g. "2026-12-01"
+
+# Short facts shown on the home page. Only items with `verified: true` appear on
+# the live site (local preview mode shows the rest marked "unverified").
+highlights:
+  - label: "Professional experience"
+    value: "14+ years"
+    verified: false        # verify: confirm total years
+  - label: "Certification"
+    value: "OSCP (2024)"
+    verified: true         # approved 2026-12-22
+  - label: "Martial arts"
+    value: "Shotokan Karate black belt"
+    verified: false        # verify: confirm wording
+  - label: "TryHackMe"
+    value: "Top 2%"
+    verified: false        # verify: needs a public proof link
+
+# Education entries for the About page. Leave the list empty to hide the section.
+#   - institution: "University name"
+#     qualification: "Degree"
+#     start: "2006"
+#     end: "2009"
+education: []
+
+interests:
+  - "Application security"
+  - "Secure software development"
+  - "Security automation"
+  - "Artificial intelligence"
+  - "Martial arts"
+  - "Digital storytelling and illustration"

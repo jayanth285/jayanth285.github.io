@@ -1,0 +1,122 @@
+# ---------------------------------------------------------------------------
+# Site configuration
+# Most personal details live in _data/profile.yml, not here.
+# Restart `jekyll serve` after editing this file (it is not live-reloaded).
+# ---------------------------------------------------------------------------
+
+title: "Dirghasi Jayanth Kumar"
+description: "Security professional, developer, martial artist and creator based in Hyderabad, India."
+lang: en
+
+# For a user site (<username>.github.io) leave baseurl empty.
+# For a project site (<username>.github.io/<repo>) set baseurl: "/<repo>".
+url: "https://jayanth285.github.io"
+baseurl: ""
+
+# Shown in the footer and SEO metadata. Leave empty until approved.
+author:
+  name: "Dirghasi Jayanth Kumar"
+
+timezone: Asia/Kolkata
+permalink: /blog/:year/:month/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+# Turned on only by _config_preview.yml (local review of drafts).
+preview_mode: false
+
+# ---------------------------------------------------------------------------
+# Collections — one Markdown file per item. `output: true` gives each item its
+# own detail page; `output: false` items are shown only inside their listing.
+# ---------------------------------------------------------------------------
+collections:
+  career:
+    output: false
+  projects:
+    output: true
+    permalink: /projects/:name/
+  apps:
+    output: true
+    permalink: /applications/:name/
+  tools:
+    output: true
+    permalink: /tools/:name/
+  certifications:
+    output: false
+  sports:
+    output: true
+    permalink: /sports/:name/
+  achievements:
+    output: false
+  research:
+    output: true
+    permalink: /research/:name/
+  creative:
+    output: true
+    permalink: /creative/:name/
+  gallery:
+    output: false
+
+# ---------------------------------------------------------------------------
+# Defaults. Every content item is UNPUBLISHED unless its file says
+# `published: true` — publication always needs an explicit decision.
+# ---------------------------------------------------------------------------
+defaults:
+  - scope: { path: "", type: pages }
+    values: { layout: page }
+  - scope: { path: "", type: posts }
+    values: { layout: post, published: false, section: writing, author: "Dirghasi Jayanth Kumar" }
+  - scope: { path: "", type: career }
+    values: { published: false }
+  - scope: { path: "", type: projects }
+    values: { layout: item, published: false, section: projects, status: planned }
+  - scope: { path: "", type: apps }
+    values: { layout: item, published: false, section: work }
+  - scope: { path: "", type: tools }
+    values: { layout: item, published: false, section: work, status: planned }
+  - scope: { path: "", type: certifications }
+    values: { published: false }
+  - scope: { path: "", type: sports }
+    values: { layout: item, published: false, section: about }
+  - scope: { path: "", type: achievements }
+    values: { published: false }
+  - scope: { path: "", type: research }
+    values: { layout: item, published: false, section: writing }
+  - scope: { path: "", type: creative }
+    values: { layout: item, published: false, section: about }
+  - scope: { path: "", type: gallery }
+    values: { published: false }
+
+# Never copied into the public site. (Underscore folders such as _templates
+# and _drafts are excluded automatically.)
+exclude:
+  - README.md
+  - CONTENT_GUIDE.md
+  - CONTENT_INVENTORY.md
+  - CONTRIBUTING.md
+  - DEPLOYMENT.md
+  - CLAUDE.md
+  - CLAUDE_COMPLETE_PORTFOLIO_SETUP.md
+  - _config_preview.yml
+  - Gemfile
+  - Gemfile.lock
+  - .ruby-version
+  - scripts/
+  - private/
+  - vendor/
+  - node_modules/
+  - .bundle/
+  - .jekyll-cache/
+  - .github/

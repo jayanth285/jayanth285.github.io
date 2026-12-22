@@ -1,0 +1,37 @@
+---
+title: "Work"
+permalink: /work/
+section: work
+eyebrow: "Work"
+description: "Professional experience, cybersecurity focus, and the software I build."
+layout: default
+---
+<div class="container">
+  {% include page-header.html %}
+  <div class="explore-grid">
+    <div class="explore-card">
+      <h3><a href="{{ '/career/' | relative_url }}">Career</a></h3>
+      <p>Professional timeline, roles and verified accomplishments.</p>
+      {%- if site.career.size > 0 %}<span class="count">{{ site.career.size }}</span>{% endif %}
+    </div>
+    <div class="explore-card">
+      <h3><a href="{{ '/cybersecurity/' | relative_url }}">Cybersecurity</a></h3>
+      <p>Security interests, credentials, independent projects and learning.</p>
+    </div>
+    <div class="explore-card">
+      <h3><a href="{{ '/applications/' | relative_url }}">Applications</a></h3>
+      <p>Applications I own or have contributed to.</p>
+      {%- if site.apps.size > 0 %}<span class="count">{{ site.apps.size }}</span>{% endif %}
+    </div>
+    <div class="explore-card">
+      <h3><a href="{{ '/tools/' | relative_url }}">Tools</a></h3>
+      <p>Software tools I have created, with documentation and source.</p>
+      {%- if site.tools.size > 0 %}<span class="count">{{ site.tools.size }}</span>{% endif %}
+    </div>
+    <div class="explore-card">
+      <h3><a href="{{ '/projects/' | relative_url }}">Projects</a></h3>
+      <p>Case studies across security, software, data and automation.</p>
+      {%- if site.projects.size > 0 %}<span class="count">{{ site.projects.size }}</span>{% endif %}
+    </div>
+  </div>
+</div>

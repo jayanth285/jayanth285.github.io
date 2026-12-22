@@ -1,0 +1,6 @@
+{%- case include.status -%}
+{%- when 'planned' -%}<span class="badge badge-planned">Planned</span>
+{%- when 'in-progress' -%}<span class="badge badge-progress">In progress</span>
+{%- when 'completed' -%}<span class="badge badge-done">Completed</span>
+{%- when 'archived' -%}<span class="badge">Archived</span>
+{%- endcase -%}

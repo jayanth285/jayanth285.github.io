@@ -1,0 +1,8 @@
+# Keep Unix line endings in the repository (GitHub builds on Linux).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary

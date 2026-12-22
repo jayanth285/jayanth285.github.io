@@ -1,0 +1,25 @@
+{%- comment -%} Certification blocks. Usage: {% include cert-grid.html items=list %} {%- endcomment -%}
+<div class="cert-grid">
+  {%- for c in include.items %}
+  <article class="cert">
+    <div class="cert-seal" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.9-1.5 7.1 5-3 5 3-1.5-7.1"/></svg>
+    </div>
+    <div>
+      <h2>{{ c.title | escape }}{% if c.published == false %} <span class="badge badge-draft">Draft</span>{% endif %}</h2>
+      {%- if c.issuer %}<p class="timeline-org">{{ c.issuer | escape }}</p>{% endif %}
+      <p class="muted">
+        {%- if c.has_date %}Issued <time datetime="{{ c.date | date: '%Y-%m-%d' }}">{{ c.date | date: '%B %Y' }}</time>{% elsif c.year %}Issued {{ c.year | escape }}{% endif %}
+        {%- if c.expires and c.expires != '' %} · Expires <time datetime="{{ c.expires | date: '%Y-%m-%d' }}">{{ c.expires | date: '%B %Y' }}</time>{% endif %}
+      </p>
+      {%- if c.description %}<p>{{ c.description | escape }}</p>{% endif %}
+      {%- if c.verification_url and c.verification_url != '' %}
+      <p><a href="{{ c.verification_url | escape }}" rel="noopener" target="_blank">Verify credential {% include icon.html name='external' %}</a></p>
+      {%- endif %}
+    </div>
+    {%- if c.image and c.image != '' %}
+    <img src="{{ c.image | relative_url }}" alt="{{ c.image_alt | default: '' | escape }}" loading="lazy">
+    {%- endif %}
+  </article>
+  {%- endfor %}
+</div>

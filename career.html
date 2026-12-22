@@ -1,0 +1,19 @@
+---
+title: "Career"
+permalink: /career/
+section: work
+parent_title: "Work"
+parent_url: /work/
+description: "Professional timeline, roles and verified accomplishments."
+layout: default
+---
+{%- comment -%} Newest first. Each role is a file in _career/. {%- endcomment -%}
+{%- assign roles = site.career | sort: "start" | reverse -%}
+<div class="container">
+  {% include page-header.html %}
+  {%- if roles.size > 0 %}
+  {% include timeline.html items=roles kind="career" %}
+  {%- else %}
+  {% include empty-state.html message=site.data.collections.career.empty %}
+  {%- endif %}
+</div>

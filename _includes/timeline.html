@@ -1,0 +1,49 @@
+{%- comment -%}
+  Vertical timeline. Usage: {% include timeline.html items=list kind="career" %}
+  kind="career": uses role, organization, start, end, location, responsibilities, achievements
+  kind="achievement": uses title, issuer/event, date, description, verification_url
+{%- endcomment -%}
+<ol class="timeline">
+  {%- for item in include.items %}
+  {%- capture keys -%}{% if item.category %}{{ item.category | slugify }} {% endif %}{% for t in item.tags %}{{ t | slugify }} {% endfor %}{%- endcapture %}
+  <li class="timeline-item" data-filter-keys="{{ keys | strip }}">
+    <div class="timeline-dot" aria-hidden="true"></div>
+    <div class="timeline-card">
+      {%- if include.kind == 'career' %}
+      <p class="timeline-when">
+        {%- assign end_label = item.end | default: 'Present' -%}
+        {{ item.start | escape }}{% if end_label != item.start %} – {{ end_label | escape }}{% endif %}
+        {%- if item.location %} · {{ item.location | escape }}{% endif %}
+        {%- if item.published == false %} <span class="badge badge-draft">Draft</span>{% endif %}
+      </p>
+      <h2 class="timeline-title">{{ item.role | default: item.title | escape }}</h2>
+      {%- if item.organization %}<p class="timeline-org">{{ item.organization | escape }}</p>{% endif %}
+      {%- if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
+      {%- if item.responsibilities and item.responsibilities.size > 0 %}
+      <h3 class="timeline-sub">Responsibilities</h3>
+      <ul>{% for r in item.responsibilities %}<li>{{ r | escape }}</li>{% endfor %}</ul>
+      {%- endif %}
+      {%- if item.achievements and item.achievements.size > 0 %}
+      <h3 class="timeline-sub">Key accomplishments</h3>
+      <ul>{% for a in item.achievements %}<li>{{ a | escape }}</li>{% endfor %}</ul>
+      {%- endif %}
+      {%- else %}
+      <p class="timeline-when">
+        {%- if item.has_date %}<time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%B %Y' }}</time>{% endif %}
+        {%- if item.category %}{% if item.has_date %} · {% endif %}{{ item.category | escape }}{% endif %}
+        {%- if item.published == false %} <span class="badge badge-draft">Draft</span>{% endif %}
+      </p>
+      <h2 class="timeline-title">{{ item.title | escape }}</h2>
+      {%- assign by = item.issuer | default: item.event -%}
+      {%- if by %}<p class="timeline-org">{{ by | escape }}</p>{% endif %}
+      {%- if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
+      {%- if item.verification_url and item.verification_url != '' %}
+      <p><a href="{{ item.verification_url | escape }}" rel="noopener" target="_blank">View proof {% include icon.html name='external' %}</a></p>
+      {%- endif %}
+      {%- endif %}
+      {%- assign body = item.content | strip -%}
+      {%- if body != '' %}<div class="prose timeline-body">{{ item.content | markdownify }}</div>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

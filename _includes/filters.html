@@ -1,0 +1,24 @@
+{%- comment -%}
+  Category/tag filter buttons for a list of items.
+  Usage: {% include filters.html items=docs target="project-grid" %}
+  Buttons are built from each item's `category`; add tags=true to include tags too.
+  Hidden until JavaScript runs; without JS every item is simply shown.
+{%- endcomment -%}
+{%- assign all_keys = "" | split: "" -%}
+{%- for it in include.items -%}
+  {%- if it.category -%}{%- assign all_keys = all_keys | push: it.category -%}{%- endif -%}
+  {%- if include.tags -%}{%- for t in it.tags -%}{%- assign all_keys = all_keys | push: t -%}{%- endfor -%}{%- endif -%}
+{%- endfor -%}
+{%- assign all_keys = all_keys | uniq | sort_natural -%}
+{%- if all_keys.size > 1 %}
+<div class="filters" data-filter-target="{{ include.target }}" hidden>
+  <span class="filters-label" id="{{ include.target }}-filter-label">Filter:</span>
+  <div class="filter-buttons" role="group" aria-labelledby="{{ include.target }}-filter-label">
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+    {%- for k in all_keys %}
+    <button type="button" class="filter-btn" data-filter="{{ k | slugify }}" aria-pressed="false">{{ k | escape }}</button>
+    {%- endfor %}
+  </div>
+  <p class="filter-status muted" aria-live="polite"></p>
+</div>
+{%- endif -%}

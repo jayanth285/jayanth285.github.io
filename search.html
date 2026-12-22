@@ -1,0 +1,17 @@
+---
+title: "Search"
+permalink: /search/
+section: writing
+description: "Search articles, projects, applications, tools and more."
+layout: default
+---
+<div class="container">
+  {% include page-header.html %}
+  <form class="search-box" role="search" action="{{ '/search/' | relative_url }}" data-search data-index="{{ '/search.json' | relative_url }}" data-results="search-results" data-status="search-status">
+    <label class="visually-hidden" for="site-search">Search the site</label>
+    <input id="site-search" name="q" type="search" placeholder="Search…" autocomplete="off">
+  </form>
+  <p id="search-status" class="muted" aria-live="polite"></p>
+  <ul id="search-results" class="search-results"></ul>
+  <noscript><p class="muted">Search needs JavaScript. You can browse the <a href="{{ '/blog/' | relative_url }}">blog</a> and <a href="{{ '/projects/' | relative_url }}">projects</a> directly.</p></noscript>
+</div>

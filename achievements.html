@@ -1,0 +1,32 @@
+---
+title: "Achievements"
+permalink: /achievements/
+section: achievements
+description: "Milestones in work, technology, sport and personal growth."
+layout: default
+---
+{%- assign items = site.achievements | sort: "date" | reverse -%}
+<div class="container">
+  {% include page-header.html %}
+  {%- if items.size > 0 %}
+  {% include filters.html items=items target="achievement-list" %}
+  <div id="achievement-list">
+    {% include timeline.html items=items kind="achievement" %}
+  </div>
+  {%- else %}
+  {% include empty-state.html message=site.data.collections.achievements.empty %}
+  {%- endif %}
+
+  <section class="section" aria-labelledby="certs-heading" style="margin-top:3rem">
+    <div class="section-head">
+      <h2 id="certs-heading">Certifications</h2>
+      <a class="section-link" href="{{ '/certifications/' | relative_url }}">View all {% include icon.html name='arrow' %}</a>
+    </div>
+    {%- assign certs = site.certifications | sort: "date" | reverse -%}
+    {%- if certs.size > 0 %}
+    {% include cert-grid.html items=certs %}
+    {%- else %}
+    {% include empty-state.html message=site.data.collections.certifications.empty %}
+    {%- endif %}
+  </section>
+</div>
