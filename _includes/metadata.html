@@ -15,7 +15,8 @@
 {%- capture rows -%}
   {%- for f in fields -%}
     {%- assign pair = f | split: ":" -%}
-    {%- assign v = item[pair[0]] -%}
+    {%- assign key = pair[0] -%}
+    {%- assign v = item[key] -%}
     {%- if v and v != '' and v != empty -%}
       <div><dt>{{ pair[1] }}</dt><dd>{% if v.first %}{{ v | join: ", " | escape }}{% else %}{{ v | escape }}{% endif %}</dd></div>
     {%- endif -%}
