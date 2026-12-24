@@ -60,6 +60,7 @@ highlights:
     verified: true         # from resume
   - label: "Nistha Academy"
     value: "Founder"
+    url: "https://nisthaacademy.com/"   # optional: makes the tile a link
     verified: true         # nisthaacademy.com
   - label: "Certification"
     value: "OSCP (2024)"

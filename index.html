@@ -50,7 +50,7 @@ description: "OSCP-certified application security professional with 14+ years in
   <ul class="highlights" aria-label="Highlights">
     {%- for h in highlights %}
     <li>
-      <span class="hl-value">{{ h.value | escape }}</span>
+      <span class="hl-value">{% if h.url %}<a href="{{ h.url | escape }}" rel="noopener" target="_blank">{{ h.value | escape }} {% include icon.html name='external' %}</a>{% else %}{{ h.value | escape }}{% endif %}</span>
       <span class="hl-label">{{ h.label | escape }}{% unless h.verified %} <span class="badge badge-draft">Unverified</span>{% endunless %}</span>
     </li>
     {%- endfor %}
