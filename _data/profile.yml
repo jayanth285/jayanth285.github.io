@@ -58,6 +58,9 @@ highlights:
   - label: "Professional experience"
     value: "14+ years"
     verified: true         # from resume
+  - label: "Nistha Academy"
+    value: "Founder"
+    verified: true         # nisthaacademy.com
   - label: "Certification"
     value: "OSCP (2024)"
     verified: true
